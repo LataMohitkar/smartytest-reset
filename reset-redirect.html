@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartyTest - Password Reset</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #FFF7ED;
+            color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #64748B;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: block;
+            background: #EA580C;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">SmartyTest</div>
+
+    <h2>Opening SmartyTest App...</h2>
+
+    <p>
+        Please wait while the SmartyTest app is opening.
+        If the app does not open automatically, tap the button below.
+    </p>
+
+    <a id="openAppBtn" class="btn" href="#">
+        Open SmartyTest App
+    </a>
+
+</div>
+
+<script>
+(function () {
+
+    var search = window.location.search || "";
+    var hash = window.location.hash || "";
+
+    var targetUri =
+        "smartytest://reset-password" +
+        search +
+        hash;
+
+    document.getElementById("openAppBtn").href = targetUri;
+
+    window.location.replace(targetUri);
+
+})();
+</script>
+
+</body>
+</html>
